@@ -203,10 +203,50 @@
     .dbtn.pressed, .dbtn:active { background:rgba(255,255,255,.22); }
 
     /* ── WIN ── */
-    #win-screen { text-align:center; padding:44px 20px; }
-    #win-screen .we { font-size:5rem; display:block; margin:12px 0; }
-    #win-screen h2  { font-size:2rem; color:var(--gold); margin-bottom:8px; }
-    #win-screen p   { color:var(--muted); font-size:.88rem; margin-bottom:18px; }
+    #win-screen { text-align:center; padding:30px 20px; }
+    #win-screen .we { font-size:4rem; display:block; margin:8px 0; }
+    #win-screen h2  { font-size:2rem; color:var(--gold); margin-bottom:6px; }
+    #win-screen > p { color:var(--muted); font-size:.88rem; margin-bottom:14px; }
+    #win-screen .win-btns { display:flex; gap:10px; justify-content:center; margin-top:14px; flex-wrap:wrap; }
+
+    /* ── ACCOMPLISHMENT CARD ── */
+    .acc-reveal { margin:10px auto; max-width:260px; }
+    .acc-reveal-label { font-size:.7rem; color:var(--muted); margin-bottom:6px; letter-spacing:.06em; text-transform:uppercase; }
+    .acc-card {
+      border-radius:16px; padding:16px 14px; text-align:center;
+      border:2px solid var(--border); background:var(--panel);
+      transition:transform .2s; cursor:default; position:relative; overflow:hidden;
+    }
+    .acc-card.new-card { animation:cardPop .45s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes cardPop { from{transform:scale(.5);opacity:0} to{transform:scale(1);opacity:1} }
+    .acc-card .ac-em   { font-size:3rem; display:block; margin-bottom:4px; }
+    .acc-card .ac-title{ font-weight:700; font-size:1rem; margin-bottom:3px; }
+    .acc-card .ac-desc { font-size:.68rem; color:var(--muted); line-height:1.4; }
+    .acc-card .ac-rar  { font-size:.58rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; margin-top:6px; padding:2px 8px; border-radius:999px; display:inline-block; }
+    .acc-card.r-common   { border-color:#888; }
+    .acc-card.r-common   .ac-rar { background:rgba(136,136,136,.2); color:#aaa; }
+    .acc-card.r-rare     { border-color:#74b9ff; box-shadow:0 0 10px rgba(116,185,255,.25); }
+    .acc-card.r-rare     .ac-rar { background:rgba(116,185,255,.18); color:#74b9ff; }
+    .acc-card.r-epic     { border-color:#a29bfe; box-shadow:0 0 14px rgba(162,155,254,.3); }
+    .acc-card.r-epic     .ac-rar { background:rgba(162,155,254,.2); color:#a29bfe; }
+    .acc-card.r-legendary{ border-color:var(--gold); box-shadow:0 0 20px rgba(249,202,36,.4); }
+    .acc-card.r-legendary .ac-rar{ background:rgba(249,202,36,.2); color:var(--gold); }
+
+    /* ── COLLECTION OVERLAY ── */
+    #coll-overlay .modal { max-width:540px; width:100%; max-height:80vh; overflow-y:auto; text-align:left; }
+    .coll-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+    .coll-header h3 { color:var(--gold); font-size:1.1rem; margin:0; }
+    .coll-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(90px,1fr)); gap:7px; }
+    .coll-card {
+      border-radius:10px; padding:8px 6px; text-align:center;
+      border:1px solid var(--border); background:var(--panel); font-size:.55rem;
+    }
+    .coll-card .cc-em  { font-size:1.6rem; display:block; margin-bottom:2px; }
+    .coll-card .cc-t   { font-weight:700; font-size:.58rem; line-height:1.2; }
+    .coll-card.earned.r-rare      { border-color:#74b9ff; }
+    .coll-card.earned.r-epic      { border-color:#a29bfe; }
+    .coll-card.earned.r-legendary { border-color:var(--gold); }
+    .coll-card.unearned { opacity:.28; filter:grayscale(1); }
 
     /* ── MODALS ── */
     .overlay {
@@ -282,6 +322,31 @@
     .power-box .pd { font-size:.7rem; color:#ccc; }
     #battle-log { height:58px; overflow-y:auto; font-size:.7rem; line-height:1.6; margin:6px 0; }
     .btn-row { display:flex; gap:7px; margin-top:5px; }
+
+    /* ── MATH DUEL (Floor 2) ── */
+    #battle-math { text-align:center; padding:4px 0; }
+    #md-round-lbl { font-size:.68rem; color:var(--muted); margin-bottom:4px; }
+    #md-question { font-size:1.15rem; font-weight:700; color:var(--gold); margin-bottom:6px; }
+    #md-timer-wrap { height:5px; background:rgba(255,255,255,.1); border-radius:3px; overflow:hidden; margin-bottom:8px; }
+    #md-timer-bar  { height:100%; background:var(--gold); border-radius:3px; width:100%; }
+    .md-choices { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:6px; }
+    .md-choice  { font-size:1.1rem; font-weight:700; padding:8px 4px; }
+    .md-choice.correct { background:rgba(39,174,96,.35)!important; border-color:#27ae60!important; }
+    .md-choice.wrong   { background:rgba(231,76,60,.35)!important; border-color:#e74c3c!important; }
+    #md-result { font-size:.75rem; min-height:1.2em; font-weight:700; }
+
+    /* ── PATTERN BATTLE (Floor 3) ── */
+    #battle-pattern { text-align:center; padding:4px 0; }
+    #bp-instruct  { font-size:.7rem; color:var(--muted); margin-bottom:6px; }
+    #bp-sequence  { display:flex; gap:10px; justify-content:center; align-items:center; min-height:3rem; margin-bottom:8px; }
+    .bp-seq-item  { font-size:2rem; transition:opacity .12s, transform .12s; opacity:.2; }
+    .bp-seq-item.lit { opacity:1; transform:scale(1.25); }
+    .bp-seq-item.done{ opacity:.55; }
+    #bp-buttons   { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:6px; }
+    .bp-btn       { font-size:1.7rem; padding:6px 12px; min-width:54px; }
+    .bp-btn.tap-ok   { background:rgba(39,174,96,.35)!important; border-color:#27ae60!important; }
+    .bp-btn.tap-bad  { background:rgba(231,76,60,.35)!important; border-color:#e74c3c!important; }
+    #bp-progress  { font-size:.75rem; color:var(--muted); min-height:1.2em; font-weight:700; }
     .btn {
       border:none; border-radius:999px; font-size:.84rem; font-weight:700;
       padding:9px 18px; cursor:pointer; transition:all .15s; flex:1;
@@ -335,7 +400,7 @@
 
 <header>
   <h1>🌿 Wild Up!</h1>
-  <p>Walk · Eat · Dodge · Battle · Evolve</p>
+  <p>Walk · Eat · Dodge · Battle · Evolve by Anna & Zoe </p>
 </header>
 
 <!-- START -->
@@ -403,7 +468,7 @@
   </div>
 
   <div id="bottom-bar">
-    <div id="floor-label">Floor 1 / 5</div>
+    <div id="floor-label">Floor 1 / 3</div>
     <div id="log-box"></div>
   </div>
 
@@ -422,7 +487,33 @@
   <span class="we" id="win-em">🏆</span>
   <h2>You Win!</h2>
   <p>All 5 bosses defeated as <strong id="win-name"></strong>!</p>
-  <button class="btn btn-gold" style="max-width:180px;margin:0 auto" onclick="restartGame()">Play Again</button>
+  <div class="acc-reveal">
+    <div class="acc-reveal-label">🎁 New Accomplishment!</div>
+    <div class="acc-card" id="win-acc-card">
+      <span class="ac-em" id="win-acc-em">⭐</span>
+      <div class="ac-title" id="win-acc-title">…</div>
+      <div class="ac-desc"  id="win-acc-desc">…</div>
+      <span class="ac-rar"  id="win-acc-rar">common</span>
+    </div>
+  </div>
+  <div class="win-btns">
+    <button class="btn" onclick="showCollection()">📚 My Collection (<span id="win-coll-count">0</span>/100)</button>
+    <button class="btn btn-gold" onclick="restartGame()">Play Again</button>
+  </div>
+</div>
+
+<!-- COLLECTION OVERLAY -->
+<div id="coll-overlay" class="overlay hidden">
+  <div class="modal">
+    <div class="coll-header">
+      <h3>📚 My Collection</h3>
+      <button class="btn" style="padding:4px 12px;font-size:.75rem" onclick="closeCollection()">✕ Close</button>
+    </div>
+    <p style="font-size:.7rem;color:var(--muted);margin-bottom:10px">
+      <span id="coll-earned-count">0</span>/100 accomplishments earned
+    </p>
+    <div class="coll-grid" id="coll-grid"></div>
+  </div>
 </div>
 
 <!-- BATTLE MODAL -->
@@ -474,6 +565,24 @@
       <div class="pd">Center = max power · Edge = reduced · Outside = Miss</div>
     </div>
     <div id="battle-log"></div>
+
+    <!-- Math Duel (Floor 2) -->
+    <div id="battle-math" class="hidden">
+      <div id="md-round-lbl">Round 1 / 3</div>
+      <div id="md-question">…</div>
+      <div id="md-timer-wrap"><div id="md-timer-bar"></div></div>
+      <div class="md-choices" id="md-choices"></div>
+      <div id="md-result"></div>
+    </div>
+
+    <!-- Pattern Battle (Floor 3) -->
+    <div id="battle-pattern" class="hidden">
+      <div id="bp-instruct">👀 Watch the pattern…</div>
+      <div id="bp-sequence"></div>
+      <div id="bp-buttons" class="hidden"></div>
+      <div id="bp-progress"></div>
+    </div>
+
     <div class="btn-row">
       <button class="btn btn-red" id="roll-btn" onclick="meterAction()">▶ GO!</button>
       <button class="btn btn-ghost" onclick="fleeBattle()">Run 🏃</button>
@@ -507,6 +616,117 @@
 
 <script>
 // ════════════════════════════════════════════
+//  ACCOMPLISHMENTS  (id, rarity, emoji, title, flavor)
+// ════════════════════════════════════════════
+// rarity: common(1-60) rare(61-85) epic(86-97) legendary(98-100)
+const ACCOMPLISHMENTS=[
+  // ── COMMON ──
+  [1, 'common','🌱','First Sprout',        'Every champion starts somewhere.'],
+  [2, 'common','🍎','Apple Muncher',       'Nom nom nom…'],
+  [3, 'common','🌸','Flower Sniffer',      'Stopped to smell the roses.'],
+  [4, 'common','🐾','Little Paws',         'Your first steps in the wild.'],
+  [5, 'common','🦋','Butterfly Chaser',    'Always running after something beautiful.'],
+  [6, 'common','🐛','Caterpillar Dreams',  'Big things have small beginnings.'],
+  [7, 'common','🌿','Leaf Peeker',         'Found something green and wonderful.'],
+  [8, 'common','🍄','Mushroom Spotter',    'Careful what you eat!'],
+  [9, 'common','🐝','Bee Friend',          'Sweet as honey.'],
+  [10,'common','🌻','Sunflower Face',      'Always facing the light.'],
+  [11,'common','🦔','Prickle Power',       'Small but mighty!'],
+  [12,'common','🐿️','Squirrel Brain',     'Always collecting things.'],
+  [13,'common','🦢','Swan Pose',           'Graceful as ever.'],
+  [14,'common','🌺','Tropical Dreamer',    'Exotic tastes.'],
+  [15,'common','🦜','Parrot Repeat',       'Say it again!'],
+  [16,'common','🐸','Leaping Lily',        'Jump to it!'],
+  [17,'common','🦊','Sly Fox',             'Outsmarted something today.'],
+  [18,'common','🦝','Raccoon Raid',        'Took what wasn\'t yours… politely.'],
+  [19,'common','🐻','Bear Hug',            'Warm and fuzzy feelings.'],
+  [20,'common','🦌','Deer in Headlights',  'Wait — what just happened?'],
+  [21,'common','⚔️','First Blood',         'Fought your very first battle.'],
+  [22,'common','🥊','Punchy',              'You love a good fight.'],
+  [23,'common','🛡️','Block Party',         'Defense wins championships.'],
+  [24,'common','💥','Boom!',               'That hit packed a punch.'],
+  [25,'common','🎯','Aim Assist',          'Getting the hang of the meter.'],
+  [26,'common','💪','Flexing',             'You\'re getting stronger!'],
+  [27,'common','🧊','Ice Cold',            'Nerves of steel in battle.'],
+  [28,'common','🔥','Hot Streak',          'Feeling unstoppable!'],
+  [29,'common','💫','Spinning Kick',       'The power meter never lies.'],
+  [30,'common','🗡️','Duelist',            'One on one, no mercy.'],
+  [31,'common','➕','Plus Plus',           'Addition is fun!'],
+  [32,'common','➖','Take Away',           'Subtraction master.'],
+  [33,'common','✖️','Times Tables',        'Multiplication station!'],
+  [34,'common','➗','Division King',       'Sharing is caring.'],
+  [35,'common','🔢','Number Lover',        'Numbers are your friends.'],
+  [36,'common','🧮','Abacus Master',       'Old-school counting.'],
+  [37,'common','🧠','Brain Power',         'Your neurons are firing!'],
+  [38,'common','✏️','Number Writer',       'Pencil to paper.'],
+  [39,'common','📚','Bookworm',            'All that studying paid off!'],
+  [40,'common','🎓','Gold Star',           'Teacher would be proud.'],
+  [41,'common','🤓','Nerd Alert',          'In the best way possible!'],
+  [42,'common','💡','Light Bulb Moment',   'Had a brilliant idea!'],
+  [43,'common','🗺️','Explorer',            'Found your way around.'],
+  [44,'common','🧭','Compass Rose',        'Never get lost.'],
+  [45,'common','🌊','Wave Rider',          'The beach was beautiful.'],
+  [46,'common','🏖️','Sandy Toes',          'Left footprints on the shore.'],
+  [47,'common','🌲','Forest Friend',       'Trees are good company.'],
+  [48,'common','🍂','Leaf Pile',           'Crunchy underfoot.'],
+  [49,'common','❄️','Snowflake',           'Each one is unique, like you!'],
+  [50,'common','⛄','Snowman',             'Built one in passing.'],
+  [51,'common','🫐','Berry Good',          'Berries are the best.'],
+  [52,'common','🍇','Grape Expectations',  'High hopes, great taste.'],
+  [53,'common','🥕','Carrot Cruncher',     'Good for your eyes!'],
+  [54,'common','🍓','Strawberry Fields',   'Forever delicious.'],
+  [55,'common','🥦','Veggie Power',        'Eat your greens!'],
+  [56,'common','🌽','Corn Popper',         'Pop pop pop!'],
+  [57,'common','🍉','Watermelon Wonder',   'So refreshing!'],
+  [58,'common','🍒','Cherry Picked',       'Only the very best.'],
+  [59,'common','🥑','Avocado Fan',         'Trendy AND tasty.'],
+  [60,'common','🥝','Kiwi Mystery',        'Is it a bird or a fruit?'],
+  // ── RARE ──
+  [61,'rare','💨','Speed Demon',           'Moved faster than thought possible.'],
+  [62,'rare','🌙','Moon Child',            'Active when others sleep.'],
+  [63,'rare','🎭','Drama Queen',           'Quite the performer in battle.'],
+  [64,'rare','🎨','Abstract Thinker',      'Sees the world differently.'],
+  [65,'rare','🎸','Rock Star',             'Born to be wild!'],
+  [66,'rare','🎯','Dead Center',           'Perfect power meter precision.'],
+  [67,'rare','🧩','Puzzle Solver',         'Figures things out quickly.'],
+  [68,'rare','🌀','Vortex',               'Spins everything around.'],
+  [69,'rare','🦄','Unicorn Sighting',      'Rare and magical.'],
+  [70,'rare','🏄','Surfer',               'Riding every wave.'],
+  [71,'rare','🚀','Rocket Launch',         'To infinity and beyond!'],
+  [72,'rare','⚡','Lightning Rod',         'Attracts power wherever it goes.'],
+  [73,'rare','🦅','Eagle Eye',             'Spots everything from above.'],
+  [74,'rare','🎪','Circus Star',           'Center of all attention.'],
+  [75,'rare','🌈','Rainbow Seeker',        'Always chasing colors.'],
+  [76,'rare','🐬','Dolphin Dance',         'Graceful, playful, unstoppable.'],
+  [77,'rare','💎','Diamond in the Rough',  'Hidden brilliance revealed.'],
+  [78,'rare','🔮','Mystic',               'Sees what others cannot.'],
+  [79,'rare','🧸','Bear Necessity',        'Down to just the essentials.'],
+  [80,'rare','🎠','Carousel Rider',        'Keeps coming around again.'],
+  [81,'rare','🌺','Rare Bloom',            'Flowers only once a year.'],
+  [82,'rare','🦋','Metamorphosis',         'Completely transformed.'],
+  [83,'rare','🏔️','Mountain Goat',         'Scaled all five floors!'],
+  [84,'rare','🎡','Ferris Wheel',          'Always going round and round.'],
+  [85,'rare','🌋','Volcano Conqueror',     'Stood at the edge of fire.'],
+  // ── EPIC ──
+  [86,'epic','🦁','Fearless',              'Stared danger in the eye and smiled.'],
+  [87,'epic','🧠','Math Genius',           'Answered question after question flawlessly.'],
+  [88,'epic','🏆','Speed Runner',          'Beat the game in record time.'],
+  [89,'epic','🐉','Dragon Friend',         'Even the mightiest bowed before you.'],
+  [90,'epic','🌟','All Stars',             'Shone brighter than every floor.'],
+  [91,'epic','🎯','Bullseye Champion',     'Master of precision and timing.'],
+  [92,'epic','💥','Wrecking Ball',         'Nothing could stand in your way.'],
+  [93,'epic','🔓','Gate Opener',           'Unlocked every path with knowledge.'],
+  [94,'epic','🛡️','Iron Wall',             'Took every hit and kept going.'],
+  [95,'epic','🌊','Tidal Wave',            'Swept through every challenge.'],
+  [96,'epic','🦅','Sky High',              'Rose above every obstacle.'],
+  [97,'epic','🎓','Honor Student',         'Aced every single math quiz.'],
+  // ── LEGENDARY ──
+  [98, 'legendary','👑','The Ultimate Wild',    'A champion among champions.'],
+  [99, 'legendary','✨','Legend of the Wild',   'Your name will be remembered forever.'],
+  [100,'legendary','🌈','Rainbow Champion',     'Collected the full spectrum of glory.'],
+];
+
+// ════════════════════════════════════════════
 //  CONSTANTS
 // ════════════════════════════════════════════
 
@@ -528,18 +748,14 @@ const DIFF={
 
 // Roaming enemies per floor
 const FLOOR_ENEMIES=[
-  {count:1, emoji:'🐭', spd:.9,  track:.12, dmg:5,  name:'Sleepy Mouse'},
-  {count:2, emoji:'🐇', spd:1.2, track:.25, dmg:7,  name:'Nervous Rabbit'},
-  {count:2, emoji:'🐀', spd:1.5, track:.45, dmg:9,  name:'Sneaky Rat'},
-  {count:3, emoji:'🐺', spd:1.8, track:.65, dmg:12, name:'Wolf Pup'},
+  {count:1, emoji:'🐭', spd:.9,  track:.15, dmg:5,  name:'Sleepy Mouse'},
+  {count:2, emoji:'🐺', spd:1.6, track:.55, dmg:10, name:'Shadow Wolf'},
   {count:3, emoji:'🦎', spd:2.2, track:.85, dmg:16, name:'Fire Lizard'},
 ];
 
 const FLOORS=[
   {name:'Meadow',      bg:'#1e3a10', bz:'rgba(160,0,0,.12)'},
-  {name:'Sandy Beach', bg:'#3a2a0e', bz:'rgba(160,80,0,.14)'},
   {name:'Dark Forest', bg:'#0c1e0c', bz:'rgba(100,0,140,.16)'},
-  {name:'Tundra',      bg:'#192338', bz:'rgba(0,80,160,.18)'},
   {name:'Volcano',     bg:'#280c00', bz:'rgba(200,20,0,.25)'},
 ];
 
@@ -564,7 +780,7 @@ const TIERS=[null,STARTERS,
    {id:'unicorn',name:'Unicorn',  emoji:'🦄',maxHp:255}],
 ];
 
-const XP_THRESH=[0,0,150,400,800,1300];
+const XP_THRESH=[0,0,160,400,800,9999];
 
 const FOODS=[
   {name:'Berry',   emoji:'🫐',xp:8, hp:5},{name:'Fish',   emoji:'🐟',xp:15,hp:8},
@@ -574,11 +790,9 @@ const FOODS=[
 ];
 
 const BOSSES=[
-  {id:1,name:'Fat Raccoon', emoji:'🦝',maxHp:55, dmg:8, xpRwd:60},
-  {id:2,name:'Angry Goose', emoji:'🪿',maxHp:110,dmg:14,xpRwd:120},
-  {id:3,name:'Big Bad Wolf',emoji:'🐺',maxHp:175,dmg:20,xpRwd:200},
-  {id:4,name:'Shadow Bear', emoji:'🐻',maxHp:260,dmg:28,xpRwd:300},
-  {id:5,name:'Dragon King', emoji:'🐲',maxHp:370,dmg:38,xpRwd:450},
+  {id:1,name:'Fat Raccoon', emoji:'🦝',maxHp:60, dmg:8, xpRwd:80,  mechanic:'meter'},
+  {id:2,name:'Shadow Wolf', emoji:'🐺',maxHp:130,dmg:15,xpRwd:160, mechanic:'math'},
+  {id:3,name:'Dragon King', emoji:'🐲',maxHp:300,dmg:30,xpRwd:280, mechanic:'pattern'},
 ];
 
 // ════════════════════════════════════════════
@@ -655,7 +869,8 @@ function setGrade(g){
   // Keyboard
   document.addEventListener('keydown',e=>{
     if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' '].includes(e.key))e.preventDefault();
-    if((e.key===' '||e.key==='Enter')&&!document.getElementById('battle-overlay').classList.contains('hidden')){
+    if((e.key===' '||e.key==='Enter')&&!document.getElementById('battle-overlay').classList.contains('hidden')
+       &&document.getElementById('roll-btn').style.display!=='none'){
       meterAction(); return;
     }
     keys[e.key]=true;
@@ -1043,18 +1258,34 @@ function checkBossNear(){
 //  BATTLE
 // ════════════════════════════════════════════
 
+function setBattleMode(mode){
+  const isMeter=mode==='meter';
+  document.querySelector('.meter-sec').style.display=isMeter?'':'none';
+  document.getElementById('power-box').style.display=isMeter?'':'none';
+  document.getElementById('roll-btn').style.display=isMeter?'':'none';
+  document.getElementById('battle-math').classList.toggle('hidden',mode!=='math');
+  document.getElementById('battle-pattern').classList.toggle('hidden',mode!=='pattern');
+}
+
 function startBattle(idx){
   G.paused=true; G.activeBoss=idx; G.rolling=false;
   const b=G.bosses[idx];
-  document.getElementById('bt-title').textContent=`⚔️  vs ${b.name}!`;
+  const mechLabel={meter:'⚔️ Power Meter Battle!', math:'🧮 Math Duel!', pattern:'🧠 Memory Strike!'}[b.mechanic];
+  document.getElementById('bt-title').textContent=`${mechLabel}`;
   document.getElementById('bt-boss-em').textContent=b.emoji;
   document.getElementById('bt-boss-name').textContent=b.name;
   document.getElementById('bt-pl-em').textContent=G.animal.emoji;
   document.getElementById('bt-pl-name').textContent=G.animal.name;
-  document.getElementById('power-box').innerHTML='<div class="pn">Aim for ⚔️ or 💚 zones!</div><div class="pd">Center = max power · Edge = reduced · Miss = weak scratch</div>';
   document.getElementById('battle-log').innerHTML='';
-  buildMeter();
-  resetMeterUI();
+  setBattleMode(b.mechanic);
+  if(b.mechanic==='meter'){
+    document.getElementById('power-box').innerHTML='<div class="pn">Aim for ⚔️ or 💚 zones!</div><div class="pd">Center = max power · Edge = reduced · Miss = weak scratch</div>';
+    buildMeter(); resetMeterUI();
+  } else if(b.mechanic==='math'){
+    initMathDuel();
+  } else if(b.mechanic==='pattern'){
+    initPatternBattle();
+  }
   syncBattle();
   show('battle-overlay');
 }
@@ -1238,6 +1469,219 @@ function bossSwing(){
 
 function endTurn(){G.rolling=false;document.getElementById('roll-btn').disabled=false;}
 
+// ════════════════════════════════════════════
+//  MATH DUEL  (Floor 2)
+// ════════════════════════════════════════════
+
+let mdRound=0, mdDone=false, mdTimerId=null;
+const MD_ROUNDS=3;
+
+function initMathDuel(){
+  mdRound=0; mdDone=false;
+  blog(`🧮 Answer ${MD_ROUNDS} math questions to defeat ${G.bosses[G.activeBoss].name}!`,'info');
+  nextMathRound();
+}
+
+function nextMathRound(){
+  mdRound++;
+  document.getElementById('md-round-lbl').textContent=`Round ${mdRound} / ${MD_ROUNDS}`;
+  document.getElementById('md-result').textContent='';
+  document.getElementById('md-result').style.color='';
+
+  const {q,ans}=makeQuestion();
+  document.getElementById('md-question').textContent=q;
+
+  // 4 choices: correct + 3 plausible wrong answers
+  const choices=makeMdChoices(ans);
+  const grid=document.getElementById('md-choices');
+  grid.innerHTML='';
+  choices.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='btn md-choice';
+    btn.textContent=c;
+    btn.onclick=()=>submitMdChoice(c===ans, ans, btn);
+    grid.appendChild(btn);
+  });
+
+  // 5-second timer
+  const bar=document.getElementById('md-timer-bar');
+  bar.style.transition='none'; bar.style.width='100%';
+  void bar.offsetWidth;
+  bar.style.transition='width 5s linear'; bar.style.width='0%';
+  clearTimeout(mdTimerId);
+  mdTimerId=setTimeout(()=>submitMdChoice(false,ans,null,true),5000);
+}
+
+function makeMdChoices(ans){
+  const set=new Set([ans]);
+  while(set.size<4){
+    const off=ri(1,Math.max(3,Math.ceil(Math.abs(ans)*0.25)+2));
+    const w=ans+(Math.random()<0.5?off:-off);
+    if(w>=0)set.add(w);
+  }
+  const arr=[...set];
+  for(let i=arr.length-1;i>0;i--){const j=ri(0,i);[arr[i],arr[j]]=[arr[j],arr[i]];}
+  return arr;
+}
+
+function submitMdChoice(correct, ans, clickedBtn, timedOut=false){
+  if(mdDone)return;
+  clearTimeout(mdTimerId);
+  // Stop timer bar
+  const bar=document.getElementById('md-timer-bar');
+  bar.style.transition='none'; bar.style.width=getComputedStyle(bar).width;
+
+  // Reveal correct/wrong on buttons
+  document.querySelectorAll('.md-choice').forEach(b=>{
+    b.disabled=true;
+    if(Number(b.textContent)===ans) b.classList.add('correct');
+  });
+  if(clickedBtn&&!correct) clickedBtn.classList.add('wrong');
+
+  const b=G.bosses[G.activeBoss];
+  const mult=1+(G.tier-1)*0.4;
+
+  if(correct){
+    const dmg=Math.round(Math.ceil(b.maxHp/2)*mult);
+    b.hp=Math.max(0,b.hp-dmg);
+    document.getElementById('md-result').textContent=`✅ Correct! −${dmg} to ${b.name}!`;
+    document.getElementById('md-result').style.color='#a8e063';
+    blog(`✅ R${mdRound}: Correct! Dealt ${dmg} damage!`,'good');
+    syncBattle();
+    if(b.hp<=0){mdDone=true;setTimeout(winBattle,900);return;}
+  } else {
+    const dmg=b.dmg;
+    G.hp=Math.max(0,G.hp-dmg);
+    const why=timedOut?'⏰ Too slow!':'❌ Wrong!';
+    document.getElementById('md-result').textContent=`${why} ${b.name} hits for ${dmg} HP!`;
+    document.getElementById('md-result').style.color='#ff7675';
+    blog(`${why} ${b.name} hits you! −${dmg} HP`,'bad');
+    syncBattle(); syncStats();
+    if(G.hp<=0){mdDone=true;setTimeout(loseBattle,900);return;}
+  }
+
+  if(mdRound>=MD_ROUNDS){
+    mdDone=true;
+    // Boss still alive — final retaliation
+    const finalDmg=b.dmg*2;
+    blog(`😤 ${b.name} survived! Final blow: −${finalDmg} HP!`,'bad');
+    G.hp=Math.max(1,G.hp-finalDmg);
+    syncBattle(); syncStats();
+    setTimeout(loseBattle,900);
+    return;
+  }
+  setTimeout(nextMathRound,1100);
+}
+
+// ════════════════════════════════════════════
+//  PATTERN BATTLE  (Floor 3)
+// ════════════════════════════════════════════
+
+const PAT_EMOJIS=['🔥','💧','🌪️','⚡'];
+let patRound=0, patDone=false, patSeq=[], patStep=0;
+const PAT_ROUNDS=3, PAT_LEN=4;
+
+function initPatternBattle(){
+  patRound=0; patDone=false;
+  blog(`🧠 Watch the pattern and repeat it — ${PAT_ROUNDS} rounds!`,'info');
+  document.getElementById('bp-buttons').classList.add('hidden');
+  nextPatternRound();
+}
+
+function nextPatternRound(){
+  patRound++;
+  document.getElementById('bp-progress').textContent=`Round ${patRound} / ${PAT_ROUNDS}`;
+
+  // Generate sequence
+  patSeq=Array.from({length:PAT_LEN},()=>PAT_EMOJIS[ri(0,PAT_EMOJIS.length-1)]);
+
+  // Render sequence slots (all dim)
+  const seqEl=document.getElementById('bp-sequence');
+  seqEl.innerHTML='';
+  patSeq.forEach((em,i)=>{
+    const s=document.createElement('span');
+    s.className='bp-seq-item'; s.textContent=em; s.id=`bps${i}`;
+    seqEl.appendChild(s);
+  });
+
+  document.getElementById('bp-instruct').textContent='👀 Watch the pattern…';
+  document.getElementById('bp-buttons').classList.add('hidden');
+
+  // Light up sequence one by one
+  let i=0;
+  function lightNext(){
+    if(i>0) document.getElementById(`bps${i-1}`).classList.replace('lit','done');
+    if(i>=PAT_LEN){ startPatternInput(); return; }
+    document.getElementById(`bps${i}`).classList.add('lit');
+    i++;
+    setTimeout(lightNext,600);
+  }
+  setTimeout(lightNext,400);
+}
+
+function startPatternInput(){
+  patStep=0;
+  // Reset all sequence items to 'done' look
+  patSeq.forEach((_,i)=>document.getElementById(`bps${i}`).className='bp-seq-item done');
+
+  document.getElementById('bp-instruct').textContent='👆 Tap the pattern in order!';
+  const btns=document.getElementById('bp-buttons');
+  btns.classList.remove('hidden');
+  btns.innerHTML='';
+  PAT_EMOJIS.forEach(em=>{
+    const b=document.createElement('button');
+    b.className='btn bp-btn'; b.textContent=em;
+    b.onclick=()=>tapPatternBtn(em,b);
+    btns.appendChild(b);
+  });
+}
+
+function tapPatternBtn(em,btn){
+  if(patDone)return;
+  const correct=em===patSeq[patStep];
+
+  if(correct){
+    // Light the correct seq item green
+    const seqItem=document.getElementById(`bps${patStep}`);
+    seqItem.className='bp-seq-item lit';
+    btn.classList.add('tap-ok');
+    setTimeout(()=>btn.classList.remove('tap-ok'),300);
+    patStep++;
+    if(patStep>=PAT_LEN){
+      // Full sequence correct!
+      const b=G.bosses[G.activeBoss];
+      const mult=1+(G.tier-1)*0.4;
+      const dmg=Math.round(Math.ceil(b.maxHp/PAT_ROUNDS)*mult);
+      b.hp=Math.max(0,b.hp-dmg);
+      document.getElementById('bp-progress').textContent=`✅ Correct! −${dmg} to ${b.name}!`;
+      document.getElementById('bp-buttons').classList.add('hidden');
+      blog(`✅ Round ${patRound}: Full pattern correct! Dealt ${dmg} damage!`,'good');
+      syncBattle();
+      if(b.hp<=0){patDone=true;setTimeout(winBattle,900);return;}
+      if(patRound>=PAT_ROUNDS){patDone=true;setTimeout(winBattle,900);return;}
+      setTimeout(nextPatternRound,1100);
+    }
+  } else {
+    // Wrong tap
+    btn.classList.add('tap-bad');
+    setTimeout(()=>btn.classList.remove('tap-bad'),400);
+    document.getElementById('bp-buttons').classList.add('hidden');
+    const b=G.bosses[G.activeBoss];
+    G.hp=Math.max(0,G.hp-b.dmg);
+    document.getElementById('bp-progress').textContent=`❌ Wrong! ${b.name} hits for ${b.dmg} HP!`;
+    blog(`❌ Round ${patRound}: Wrong! ${b.name} hits! −${b.dmg} HP`,'bad');
+    syncBattle(); syncStats();
+    if(G.hp<=0){patDone=true;setTimeout(loseBattle,900);return;}
+    if(patRound>=PAT_ROUNDS){
+      patDone=true;
+      blog(`😤 ${b.name} survived all rounds!`,'bad');
+      setTimeout(loseBattle,900);
+      return;
+    }
+    setTimeout(nextPatternRound,1100);
+  }
+}
+
 function winBattle(){
   const b=G.bosses[G.activeBoss]; b.hp=0; b.defeated=true; G.xp+=b.xpRwd;
   blog(`🏆 ${b.name} defeated! +${b.xpRwd} XP`,'great'); syncBattle(); syncStats();
@@ -1287,7 +1731,7 @@ function nextFloor(){
 
 function applyFloor(n){
   document.getElementById('floor-bg').style.backgroundColor=FLOORS[n-1].bg;
-  document.getElementById('floor-label').textContent=`Floor ${n} / 5 — ${FLOORS[n-1].name}`;
+  document.getElementById('floor-label').textContent=`Floor ${n} / 3 — ${FLOORS[n-1].name}`;
 }
 
 // ════════════════════════════════════════════
@@ -1324,17 +1768,57 @@ function evolve(a,nt){
 //  WIN / RESTART
 // ════════════════════════════════════════════
 
+// ── localStorage helpers ──
+function loadCollection(){ try{return JSON.parse(localStorage.getItem('wildUpCollection')||'[]');}catch{return[];} }
+function saveCollection(ids){ localStorage.setItem('wildUpCollection',JSON.stringify(ids)); }
+
 function showWin(){
   if(raf)cancelAnimationFrame(raf);
   hide('game-screen');
   document.getElementById('win-em').textContent=G.animal.emoji;
   document.getElementById('win-name').textContent=G.animal.name;
+
+  // Pick a random accomplishment (uniform; legendaries are just lucky)
+  const acc=ACCOMPLISHMENTS[ri(0,ACCOMPLISHMENTS.length-1)];
+  const coll=loadCollection();
+  if(!coll.includes(acc[0]))coll.push(acc[0]);
+  saveCollection(coll);
+
+  const card=document.getElementById('win-acc-card');
+  card.className=`acc-card new-card r-${acc[1]}`;
+  // re-trigger animation
+  void card.offsetWidth;
+  card.className=`acc-card new-card r-${acc[1]}`;
+  document.getElementById('win-acc-em').textContent=acc[2];
+  document.getElementById('win-acc-title').textContent=acc[3];
+  document.getElementById('win-acc-desc').textContent=acc[4];
+  document.getElementById('win-acc-rar').textContent=acc[1];
+  document.getElementById('win-coll-count').textContent=coll.length;
+
   show('win-screen');
 }
 
 function restartGame(){
   hide('win-screen'); show('start-screen'); G=fresh();
 }
+
+function showCollection(){
+  const coll=new Set(loadCollection());
+  const grid=document.getElementById('coll-grid');
+  grid.innerHTML='';
+  ACCOMPLISHMENTS.forEach(a=>{
+    const earned=coll.has(a[0]);
+    const d=document.createElement('div');
+    d.className=`coll-card${earned?' earned r-'+a[1]:' unearned'}`;
+    d.title=earned?`${a[3]}: ${a[4]}`:`???`;
+    d.innerHTML=`<span class="cc-em">${earned?a[2]:'❓'}</span><div class="cc-t">${earned?a[3]:'???'}</div>`;
+    grid.appendChild(d);
+  });
+  document.getElementById('coll-earned-count').textContent=coll.size;
+  show('coll-overlay');
+}
+
+function closeCollection(){ hide('coll-overlay'); }
 
 // ════════════════════════════════════════════
 //  RENDER
